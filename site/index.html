@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sticky Header with Embedded Iframe</title>
+
+  <!-- Bootstrap CSS -->
+  <link rel="stylesheet" href="./css/bootstrap.min.css">
+
+  <style>
+    body {
+      padding-top: 30px; /* Add top padding to account for sticky header */
+    }
+
+    .sticky-header {
+      position: fixed;
+      top: 0;
+      width: 100%;
+      z-index: 100;
+    }
+
+    iframe {
+      display: block;
+      width: 100%;
+      height: calc(100vh - 50px); /* Adjust the height as needed */
+      border: none;
+    }
+  </style>
+</head>
+
+<body>
+  <!-- Sticky header -->
+  <header class="sticky-header bg-light">
+    <!-- Image and text -->
+<nav class="navbar navbar-light bg-light" >
+    <div class="container-fluid"  style="background-color: #031A35; text-align: center;">
+      
+        <a class="navbar-brand" href="#" >
+          <div class="navbar-brand" value="KEM Data Archival" style="color: white; " >
+           <center>
+            KEM - Diabetic Unit Data Archival Portal
+        </center>
+        </div>        
+      </a>
+   
+    </div>
+  </nav>
+  </header>
+
+  <!-- Embedded iframe -->
+  <iframe src="/minio/"></iframe>
+
+  <!-- Bootstrap JS (required dependencies) -->
+  <script src="./js/popper.min.js"></script>
+  <script src="./js/bootstrap.min.js"></script>
+</body>
+
+</html>

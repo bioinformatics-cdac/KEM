@@ -1,0 +1,36 @@
+version: '3.7'
+networks:
+  mynet:
+services:
+  minio:
+    container_name: minio
+    image: minio/minio
+    ports:
+    - published: 9000
+      target: 9000
+    - published: 9001
+      target: 9001
+    volumes:
+      - ./storage/minio:/data
+    environment:
+      MINIO_ACCESS_KEY: admin
+      MINIO_SECRET_KEY: admincdac@@123
+    command: server /data --console-address ":9001"
+
+    networks:
+      mynet:
+
+
+  nginx:
+    depends_on:
+      - minio
+    image: nginx:latest
+    container_name: nginx_container
+    ports:
+      - 8080:8080
+    volumes:
+      - ./nginx.conf:/etc/nginx/nginx.conf
+      - ./site:/usr/share/nginx/html
+    
+    networks:
+      mynet:
